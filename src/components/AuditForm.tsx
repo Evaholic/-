@@ -1,7 +1,7 @@
 "use client";
 
 import { ExplanationPanel } from "@/components/ExplanationPanel";
-import { RiskFlags } from "@/components/RiskFlags";
+import { FlagGroup } from "@/components/FlagGroup";
 import { ScoreCard } from "@/components/ScoreCard";
 import { AuditResult } from "@/types/audit";
 import { FormEvent, useState } from "react";
@@ -115,11 +115,38 @@ export function AuditForm() {
             <span className="text-xs text-slate-400">已完成规则检测</span>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
-          <ScoreCard result={result} />
-          <RiskFlags flags={result.risk_flags} />
-          <div className="md:col-span-2">
-            <ExplanationPanel result={result} />
-          </div>
+            <FlagGroup flags={result.risk_flags} title="关键风险点" variant="risk" />
+            <FlagGroup flags={result.suggested_fixes} title="建议如何修正" variant="strength" />
+            <div className="md:col-span-2 rounded-2xl border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-semibold text-slate-100">是否建议重写</span>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs ${
+                    result.rewrite_required ? "bg-rose-500/20 text-rose-200" : "bg-emerald-500/20 text-emerald-200"
+                  }`}
+                >
+                  {result.rewrite_required ? "建议重写" : "可不重写"}
+                </span>
+              </div>
+              <p className="text-slate-300">{result.rewrite_reason}</p>
+              {result.missing_evidence.length > 0 ? (
+                <p className="mt-2 text-xs text-slate-400">缺失证据：{result.missing_evidence.join("；")}</p>
+              ) : null}
+              {result.reasoning_gaps.length > 0 ? (
+                <p className="mt-1 text-xs text-slate-400">推理缺口：{result.reasoning_gaps.join("；")}</p>
+              ) : null}
+              {result.rewrite_focus.length > 0 ? (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-400">
+                  {result.rewrite_focus.map((focus) => (
+                    <li key={focus}>{focus}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+            <ScoreCard result={result} />
+            <div className="md:col-span-2">
+              <ExplanationPanel result={result} />
+            </div>
           </div>
         </section>
       ) : null}
