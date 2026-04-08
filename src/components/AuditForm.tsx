@@ -2,6 +2,7 @@
 
 import { ExplanationPanel } from "@/components/ExplanationPanel";
 import { FlagGroup } from "@/components/FlagGroup";
+import { IssueLocationList } from "@/components/IssueLocationList";
 import { ScoreCard } from "@/components/ScoreCard";
 import { AuditResult } from "@/types/audit";
 import { FormEvent, useState } from "react";
@@ -115,7 +116,7 @@ export function AuditForm() {
             <span className="text-xs text-slate-400">已完成规则检测</span>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
-            <FlagGroup flags={result.risk_flags} title="关键风险点" variant="risk" />
+            <IssueLocationList issues={result.issue_locations} />
             <FlagGroup flags={result.suggested_fixes} title="建议如何修正" variant="strength" />
             <div className="md:col-span-2 rounded-2xl border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300">
               <div className="mb-2 flex items-center justify-between">
